@@ -87,18 +87,23 @@
             <div class="päeva-raamat">
               <div>
                 <img
+                  id="paeva-raamat-kaas"
                   alt="Raamatu kaanepilt"
                   src="assets/book-cover-placeholder.svg"
                 />
               </div>
-              <div>
+              <div aria-live="polite">
                 <div class="tag">PÄEVA RAAMAT</div>
-                <div class="pealkiri">
-                  Mingi natukene pikem raamatu pealkiri pealkiri pealkiri
+                <div class="pealkiri" id="paeva-raamat-pealkiri">
+                  Laadin päeva raamatut…
                 </div>
-                <div class="autor">Natukene Pikem Autori Nimi</div>
-                <div class="ilmumisaasta">Ilmumisaasta</div>
-                <a href="/avasta.html" class="vaata-lähemalt">
+                <div class="autor" id="paeva-raamat-autor"></div>
+                <div class="ilmumisaasta" id="paeva-raamat-aasta"></div>
+                <a
+                  href="/avasta.html"
+                  class="vaata-lähemalt"
+                  id="paeva-raamat-link"
+                >
                   <span>Vaata lähemalt</span
                   ><img
                     src="assets/arrow-right.svg"
@@ -140,6 +145,7 @@
       </div>
     </footer>
 
+    <script src="js/avaleht.js" defer></script>
     <!-- Tehisintellekti abi kasutati kohanduva menüü stiilide interaktsioonide loomiseks -->
     <script>
       const menuToggle = document.querySelector(".menu-toggle");
