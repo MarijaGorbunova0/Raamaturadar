@@ -128,9 +128,18 @@ document.addEventListener("DOMContentLoaded", () => {
       .split(/\r?\n-{3,}/)[0]
       // Eemalda allikaviited, nt "([source](https://...))"
       .replace(/\(\s*\[[^\]]*\]\([^)]*\)\s*\)/g, "")
+      // Eemalda viitelingid, nt "[1](https://...)"
+      .replace(/\[\d+\]\([^)]*\)/g, "")
       // Markdowni lingid -> ainult tekst
       .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      // Eemalda Markdowni paomärgid, nt "\[" -> "["
+      .replace(/\\([[\]()*_])/g, "$1")
+      // Eemalda Vikipeedia viited, nt "[2]" või "[citation needed]"
+      .replace(/\[(\d+|[a-z]|citation needed)\]/gi, "")
+      // Eemalda sulud hääldusega, nt "(Russian: ...; IPA: [...])"
+      .replace(/\s*\([^()]*\bIPA:[^()]*\)/g, "")
       .replace(/\r/g, "")
+      .replace(/[ \t]{2,}/g, " ")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
 
